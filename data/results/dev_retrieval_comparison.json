@@ -1,0 +1,1240 @@
+{
+  "llm_model": "gemma2:9b",
+  "embed_model": "nomic-embed-text",
+  "split": "dev_questions.json (20 preguntas: 16 respondibles + 4 imposibles)",
+  "summaries": [
+    {
+      "config": "config_A_dense_c100",
+      "description": "Recuperación densa pura (FAISS coseno), chunks=100 palabras, overlap=20, top_k=3",
+      "mode": "dense",
+      "chunk_size_words": 100,
+      "chunk_overlap_words": 20,
+      "chunks_indexed": 20,
+      "top_k": 3,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.4687,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.4375,
+      "em": 0.75,
+      "f1": 0.7896,
+      "grounding": 1.0,
+      "false_abstention_rate": 0.125,
+      "correct_abstention_rate": 0.75,
+      "avg_retrieval_s": 0.0231,
+      "avg_inference_s": 20.0632,
+      "avg_total_s": 25.7619
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "description": "Recuperación híbrida (FAISS + BM25, alpha=0.65), chunks=60 palabras, overlap=15, top_k=3",
+      "mode": "hybrid",
+      "chunk_size_words": 60,
+      "chunk_overlap_words": 15,
+      "chunks_indexed": 34,
+      "top_k": 3,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.6562,
+      "chunk_recall_at_k": 0.9688,
+      "chunk_precision_at_k": 0.4166,
+      "em": 0.8125,
+      "f1": 0.8947,
+      "grounding": 1.0,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.75,
+      "avg_retrieval_s": 0.0377,
+      "avg_inference_s": 20.2607,
+      "avg_total_s": 24.3373
+    }
+  ],
+  "selected_config": "config_B_hybrid_c60",
+  "selected_composite_score": 0.9253,
+  "records": [
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 1,
+      "qas_id": "571c3a685efbb31900334db4",
+      "target_doc_id": "squad2_dev_Oxygen_p0",
+      "is_impossible": false,
+      "question": "What type of compounds does oxygen most commonly form?",
+      "answer": "oxides",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Oxygen_p0",
+        "squad2_dev_Steam_engine_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Oxygen_p0__c00",
+        "squad2_dev_Oxygen_p0__c01",
+        "squad2_dev_Steam_engine_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0267,
+      "llm_inference_duration_s": 22.9768,
+      "total_duration_s": 41.528,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 2.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 2,
+      "qas_id": "571a484210f8ca1400304fc0",
+      "target_doc_id": "squad2_dev_Oxygen_p0",
+      "is_impossible": false,
+      "question": "How many atoms combine to form dioxygen?",
+      "answer": "two",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Oxygen_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Oxygen_p0__c00",
+        "squad2_dev_Oxygen_p0__c01",
+        "squad2_dev_Packet_switching_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0237,
+      "llm_inference_duration_s": 16.1486,
+      "total_duration_s": 16.3775,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 3,
+      "qas_id": "5728eff82ca10214002daadf",
+      "target_doc_id": "squad2_dev_Immune_system_p0",
+      "is_impossible": false,
+      "question": "What separates the neuroimmune system and peripheral immune system in humans?",
+      "answer": "blood–brain barrier, blood–cerebrospinal fluid barrier, and similar fluid–brain barriers",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Immune_system_p0",
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Immune_system_p0__c01",
+        "squad2_dev_Immune_system_p0__c00",
+        "squad2_dev_Prime_number_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0271,
+      "llm_inference_duration_s": 19.7544,
+      "total_duration_s": 20.2632,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 2.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 4,
+      "qas_id": "5728eff82ca10214002daade",
+      "target_doc_id": "squad2_dev_Immune_system_p0",
+      "is_impossible": false,
+      "question": "Which part of the immune system protects the brain?",
+      "answer": "The neuroimmune system which protects the brain.",
+      "abstained": false,
+      "em": 0.0,
+      "f1": 0.5714285714285715,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Immune_system_p0",
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Immune_system_p0__c01",
+        "squad2_dev_Immune_system_p0__c00",
+        "squad2_dev_Prime_number_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0221,
+      "llm_inference_duration_s": 16.8798,
+      "total_duration_s": 17.0003,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 2.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 5,
+      "qas_id": "57296d571d04691400779413",
+      "target_doc_id": "squad2_dev_Prime_number_p0",
+      "is_impossible": false,
+      "question": "What is the only divisor besides 1 that a prime number can have?",
+      "answer": "itself",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Prime_number_p0",
+        "squad2_dev_Harvard_University_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Prime_number_p0__c00",
+        "squad2_dev_Prime_number_p0__c01",
+        "squad2_dev_Harvard_University_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0234,
+      "llm_inference_duration_s": 20.0597,
+      "total_duration_s": 20.5952,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 6,
+      "qas_id": "57296d571d04691400779416",
+      "target_doc_id": "squad2_dev_Prime_number_p0",
+      "is_impossible": false,
+      "question": "Any number larger than 1 can be represented as a product of what?",
+      "answer": "primes",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Prime_number_p0",
+        "squad2_dev_Oxygen_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Prime_number_p0__c01",
+        "squad2_dev_Prime_number_p0__c00",
+        "squad2_dev_Oxygen_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0235,
+      "llm_inference_duration_s": 19.5565,
+      "total_duration_s": 19.9579,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 2.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 7,
+      "qas_id": "573735e8c3c5551400e51e71",
+      "target_doc_id": "squad2_dev_Force_p0",
+      "is_impossible": false,
+      "question": "What concept did philosophers in antiquity use to study simple machines?",
+      "answer": "force",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Force_p0",
+        "squad2_dev_Pharmacy_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Force_p0__c00",
+        "squad2_dev_Force_p0__c01",
+        "squad2_dev_Pharmacy_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0225,
+      "llm_inference_duration_s": 18.2292,
+      "total_duration_s": 18.7163,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 2.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 8,
+      "qas_id": "573735e8c3c5551400e51e75",
+      "target_doc_id": "squad2_dev_Force_p0",
+      "is_impossible": false,
+      "question": "Who develped the theory of relativity?",
+      "answer": "Einstein developed a theory of relativity that correctly predicted the action of forces on objects with increasing momenta near the speed of light, and also provided insight into the forces produced by gravitation and inertia.",
+      "abstained": false,
+      "em": 0.0,
+      "f1": 0.0625,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Force_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Force_p0__c01",
+        "squad2_dev_Force_p0__c00",
+        "squad2_dev_Packet_switching_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0217,
+      "llm_inference_duration_s": 25.7071,
+      "total_duration_s": 65.0769,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 9,
+      "qas_id": "572632ceec44d21400f3dc30",
+      "target_doc_id": "squad2_dev_Packet_switching_p0",
+      "is_impossible": false,
+      "question": "What was the goal of the system ",
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstained": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Immune_system_p0",
+        "squad2_dev_Packet_switching_p0",
+        "squad2_dev_Force_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Immune_system_p0__c00",
+        "squad2_dev_Packet_switching_p0__c00",
+        "squad2_dev_Force_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0205,
+      "llm_inference_duration_s": 23.5441,
+      "total_duration_s": 24.0148,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.3333,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 10,
+      "qas_id": "5726d8bd708984140094d35d",
+      "target_doc_id": "squad2_dev_Pharmacy_p0",
+      "is_impossible": false,
+      "question": "What did the Greek root pharmakos imply?",
+      "answer": "sorcery or even poison.",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Pharmacy_p0",
+        "squad2_dev_Force_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Pharmacy_p0__c00",
+        "squad2_dev_Pharmacy_p0__c01",
+        "squad2_dev_Force_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0218,
+      "llm_inference_duration_s": 20.1257,
+      "total_duration_s": 20.4981,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 11,
+      "qas_id": "57273a465951b619008f8701",
+      "target_doc_id": "squad2_dev_Construction_p0",
+      "is_impossible": false,
+      "question": "What percentile of gross domestic product is construction comprised of?",
+      "answer": "six to nine percent",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Construction_p0",
+        "squad2_dev_Oxygen_p0",
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Construction_p0__c00",
+        "squad2_dev_Oxygen_p0__c01",
+        "squad2_dev_Prime_number_p0__c01"
+      ],
+      "retrieval_duration_s": 0.022,
+      "llm_inference_duration_s": 16.8542,
+      "total_duration_s": 17.2964,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.3333,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 12,
+      "qas_id": "57112686b654c5140001fbd6",
+      "target_doc_id": "squad2_dev_Steam_engine_p0",
+      "is_impossible": false,
+      "question": "At what pressure is water heated in the Rankine cycle?",
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstained": true,
+      "em": 0.0,
+      "f1": 0.0,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Steam_engine_p0",
+        "squad2_dev_Oxygen_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Steam_engine_p0__c00",
+        "squad2_dev_Oxygen_p0__c01",
+        "squad2_dev_Oxygen_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0222,
+      "llm_inference_duration_s": 18.2838,
+      "total_duration_s": 18.657,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 13,
+      "qas_id": "57283c464b864d19001647ca",
+      "target_doc_id": "squad2_dev_University_of_Chicago_p0",
+      "is_impossible": false,
+      "question": "How many professional schools does the University of Chicago have?",
+      "answer": "seven",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_University_of_Chicago_p0",
+        "squad2_dev_Harvard_University_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_University_of_Chicago_p0__c00",
+        "squad2_dev_University_of_Chicago_p0__c01",
+        "squad2_dev_Harvard_University_p0__c01"
+      ],
+      "retrieval_duration_s": 0.025,
+      "llm_inference_duration_s": 22.5704,
+      "total_duration_s": 56.1972,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 14,
+      "qas_id": "5727aa413acd2414000de921",
+      "target_doc_id": "squad2_dev_Harvard_University_p0",
+      "is_impossible": false,
+      "question": "What individual is the school named after?",
+      "answer": "John Harvard",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Harvard_University_p0",
+        "squad2_dev_University_of_Chicago_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Harvard_University_p0__c00",
+        "squad2_dev_Harvard_University_p0__c01",
+        "squad2_dev_University_of_Chicago_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0202,
+      "llm_inference_duration_s": 18.9806,
+      "total_duration_s": 19.3921,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 15,
+      "qas_id": "5705e26d75f01819005e76d7",
+      "target_doc_id": "squad2_dev_Southern_California_p0",
+      "is_impossible": false,
+      "question": "What are the ties that best described what the \"eight counties\" are based on?",
+      "answer": "demographics and economic ties",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Southern_California_p0",
+        "squad2_dev_Packet_switching_p0",
+        "squad2_dev_Harvard_University_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Southern_California_p0__c00",
+        "squad2_dev_Packet_switching_p0__c01",
+        "squad2_dev_Harvard_University_p0__c01"
+      ],
+      "retrieval_duration_s": 0.023,
+      "llm_inference_duration_s": 19.8305,
+      "total_duration_s": 20.23,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.3333,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 16,
+      "qas_id": "57092322efce8f15003a7db2",
+      "target_doc_id": "squad2_dev_Sky_UK_p0",
+      "is_impossible": false,
+      "question": "What year did BSkyB acquire Sky Italia?",
+      "answer": "2014",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Sky_UK_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Sky_UK_p0__c00",
+        "squad2_dev_Packet_switching_p0__c01",
+        "squad2_dev_Packet_switching_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0237,
+      "llm_inference_duration_s": 19.4762,
+      "total_duration_s": 20.1029,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 17,
+      "qas_id": "5ad21646d7d075001a4283c6",
+      "target_doc_id": "squad2_dev_Oxygen_p0",
+      "is_impossible": true,
+      "question": "What is the most abundant element in the universe followed by hydrogen and helium?",
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstained": true,
+      "em": null,
+      "f1": null,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Oxygen_p0",
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Oxygen_p0__c01",
+        "squad2_dev_Oxygen_p0__c00",
+        "squad2_dev_Prime_number_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0227,
+      "llm_inference_duration_s": 19.6394,
+      "total_duration_s": 19.9822
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 18,
+      "qas_id": "5ad49c34ba00c4001a268d9a",
+      "target_doc_id": "squad2_dev_Immune_system_p0",
+      "is_impossible": true,
+      "question": "What is the system of many biological structures and processes that protect an organism from cold?",
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstained": true,
+      "em": null,
+      "f1": null,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Immune_system_p0",
+        "squad2_dev_Oxygen_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Immune_system_p0__c00",
+        "squad2_dev_Immune_system_p0__c01",
+        "squad2_dev_Oxygen_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0258,
+      "llm_inference_duration_s": 16.7989,
+      "total_duration_s": 17.1885
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 19,
+      "qas_id": "5a89117e19b91f001a626f30",
+      "target_doc_id": "squad2_dev_Prime_number_p0",
+      "is_impossible": true,
+      "question": "A number larger than -3 can be represented as a product of what?",
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstained": true,
+      "em": null,
+      "f1": null,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Prime_number_p0",
+        "squad2_dev_Oxygen_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Prime_number_p0__c01",
+        "squad2_dev_Prime_number_p0__c00",
+        "squad2_dev_Oxygen_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0217,
+      "llm_inference_duration_s": 26.0684,
+      "total_duration_s": 41.9506
+    },
+    {
+      "config": "config_A_dense_c100",
+      "q_index": 20,
+      "qas_id": "5ad25efad7d075001a428f57",
+      "target_doc_id": "squad2_dev_Force_p0",
+      "is_impossible": true,
+      "question": "Something that is considered a non fundamental error is the belief that a force is required to maintain what?",
+      "answer": "motion, even at a constant velocity.",
+      "abstained": false,
+      "em": null,
+      "f1": null,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Force_p0",
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Force_p0__c00",
+        "squad2_dev_Force_p0__c01",
+        "squad2_dev_Prime_number_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0235,
+      "llm_inference_duration_s": 19.7795,
+      "total_duration_s": 20.2122
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 1,
+      "qas_id": "571c3a685efbb31900334db4",
+      "target_doc_id": "squad2_dev_Oxygen_p0",
+      "is_impossible": false,
+      "question": "What type of compounds does oxygen most commonly form?",
+      "answer": "oxides",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Oxygen_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Oxygen_p0__c00",
+        "squad2_dev_Oxygen_p0__c02",
+        "squad2_dev_Oxygen_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0379,
+      "llm_inference_duration_s": 19.7665,
+      "total_duration_s": 34.2858,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 1.0,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 2.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 2,
+      "qas_id": "571a484210f8ca1400304fc0",
+      "target_doc_id": "squad2_dev_Oxygen_p0",
+      "is_impossible": false,
+      "question": "How many atoms combine to form dioxygen?",
+      "answer": "two",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Oxygen_p0",
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Oxygen_p0__c01",
+        "squad2_dev_Oxygen_p0__c00",
+        "squad2_dev_Prime_number_p0__c02"
+      ],
+      "retrieval_duration_s": 0.0353,
+      "llm_inference_duration_s": 19.7217,
+      "total_duration_s": 20.0367,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 3,
+      "qas_id": "5728eff82ca10214002daadf",
+      "target_doc_id": "squad2_dev_Immune_system_p0",
+      "is_impossible": false,
+      "question": "What separates the neuroimmune system and peripheral immune system in humans?",
+      "answer": "blood–brain barrier, blood–cerebrospinal fluid barrier, and similar fluid–brain barriers",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Immune_system_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Immune_system_p0__c01",
+        "squad2_dev_Immune_system_p0__c00",
+        "squad2_dev_Packet_switching_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0433,
+      "llm_inference_duration_s": 21.5277,
+      "total_duration_s": 22.2091,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 4,
+      "qas_id": "5728eff82ca10214002daade",
+      "target_doc_id": "squad2_dev_Immune_system_p0",
+      "is_impossible": false,
+      "question": "Which part of the immune system protects the brain?",
+      "answer": "The neuroimmune system which protects the brain.",
+      "abstained": false,
+      "em": 0.0,
+      "f1": 0.5714285714285715,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Immune_system_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Immune_system_p0__c01",
+        "squad2_dev_Immune_system_p0__c00",
+        "squad2_dev_Packet_switching_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0439,
+      "llm_inference_duration_s": 19.1434,
+      "total_duration_s": 19.3414,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 5,
+      "qas_id": "57296d571d04691400779413",
+      "target_doc_id": "squad2_dev_Prime_number_p0",
+      "is_impossible": false,
+      "question": "What is the only divisor besides 1 that a prime number can have?",
+      "answer": "itself",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Prime_number_p0__c00",
+        "squad2_dev_Prime_number_p0__c01",
+        "squad2_dev_Prime_number_p0__c02"
+      ],
+      "retrieval_duration_s": 0.104,
+      "llm_inference_duration_s": 19.0471,
+      "total_duration_s": 19.3408,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 1.0,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 6,
+      "qas_id": "57296d571d04691400779416",
+      "target_doc_id": "squad2_dev_Prime_number_p0",
+      "is_impossible": false,
+      "question": "Any number larger than 1 can be represented as a product of what?",
+      "answer": "Any integer greater than 1 can be expressed as a product of primes that is unique up to ordering.",
+      "abstained": false,
+      "em": 0.0,
+      "f1": 0.6666666666666666,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Prime_number_p0__c02",
+        "squad2_dev_Prime_number_p0__c01",
+        "squad2_dev_Prime_number_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0293,
+      "llm_inference_duration_s": 23.1466,
+      "total_duration_s": 23.5053,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 1.0,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 2.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 7,
+      "qas_id": "573735e8c3c5551400e51e71",
+      "target_doc_id": "squad2_dev_Force_p0",
+      "is_impossible": false,
+      "question": "What concept did philosophers in antiquity use to study simple machines?",
+      "answer": "force",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Force_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Force_p0__c00",
+        "squad2_dev_Force_p0__c02",
+        "squad2_dev_Packet_switching_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0257,
+      "llm_inference_duration_s": 19.3998,
+      "total_duration_s": 19.8002,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 0.5,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 4.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 8,
+      "qas_id": "573735e8c3c5551400e51e75",
+      "target_doc_id": "squad2_dev_Force_p0",
+      "is_impossible": false,
+      "question": "Who develped the theory of relativity?",
+      "answer": "Einstein developed a theory of relativity that correctly predicted the action of forces on objects with increasing momenta near the speed of light, and also provided insight into",
+      "abstained": false,
+      "em": 0.0,
+      "f1": 0.07692307692307693,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Force_p0",
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Force_p0__c02",
+        "squad2_dev_Prime_number_p0__c01",
+        "squad2_dev_Force_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0256,
+      "llm_inference_duration_s": 24.8923,
+      "total_duration_s": 25.3797,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 9,
+      "qas_id": "572632ceec44d21400f3dc30",
+      "target_doc_id": "squad2_dev_Packet_switching_p0",
+      "is_impossible": false,
+      "question": "What was the goal of the system ",
+      "answer": "to provide a fault-tolerant, efficient routing method for telecommunication messages",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Immune_system_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Immune_system_p0__c00",
+        "squad2_dev_Immune_system_p0__c01",
+        "squad2_dev_Packet_switching_p0__c00"
+      ],
+      "retrieval_duration_s": 0.027,
+      "llm_inference_duration_s": 26.5009,
+      "total_duration_s": 41.6847,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 10,
+      "qas_id": "5726d8bd708984140094d35d",
+      "target_doc_id": "squad2_dev_Pharmacy_p0",
+      "is_impossible": false,
+      "question": "What did the Greek root pharmakos imply?",
+      "answer": "sorcery or even poison.",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Pharmacy_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Pharmacy_p0__c00",
+        "squad2_dev_Pharmacy_p0__c03",
+        "squad2_dev_Pharmacy_p0__c02"
+      ],
+      "retrieval_duration_s": 0.0283,
+      "llm_inference_duration_s": 18.5583,
+      "total_duration_s": 19.3294,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 1.0,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 11,
+      "qas_id": "57273a465951b619008f8701",
+      "target_doc_id": "squad2_dev_Construction_p0",
+      "is_impossible": false,
+      "question": "What percentile of gross domestic product is construction comprised of?",
+      "answer": "six to nine percent",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Construction_p0",
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Construction_p0__c01",
+        "squad2_dev_Construction_p0__c00",
+        "squad2_dev_Prime_number_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0261,
+      "llm_inference_duration_s": 16.988,
+      "total_duration_s": 17.2763,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 12,
+      "qas_id": "57112686b654c5140001fbd6",
+      "target_doc_id": "squad2_dev_Steam_engine_p0",
+      "is_impossible": false,
+      "question": "At what pressure is water heated in the Rankine cycle?",
+      "answer": "high pressure.",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Steam_engine_p0",
+        "squad2_dev_Oxygen_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Steam_engine_p0__c01",
+        "squad2_dev_Steam_engine_p0__c00",
+        "squad2_dev_Oxygen_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0267,
+      "llm_inference_duration_s": 18.2481,
+      "total_duration_s": 18.5399,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 13,
+      "qas_id": "57283c464b864d19001647ca",
+      "target_doc_id": "squad2_dev_University_of_Chicago_p0",
+      "is_impossible": false,
+      "question": "How many professional schools does the University of Chicago have?",
+      "answer": "Seven",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_University_of_Chicago_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_University_of_Chicago_p0__c00",
+        "squad2_dev_University_of_Chicago_p0__c01",
+        "squad2_dev_University_of_Chicago_p0__c02"
+      ],
+      "retrieval_duration_s": 0.0304,
+      "llm_inference_duration_s": 19.231,
+      "total_duration_s": 19.5453,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 1.0,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 14,
+      "qas_id": "5727aa413acd2414000de921",
+      "target_doc_id": "squad2_dev_Harvard_University_p0",
+      "is_impossible": false,
+      "question": "What individual is the school named after?",
+      "answer": "John Harvard",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_University_of_Chicago_p0",
+        "squad2_dev_Harvard_University_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_University_of_Chicago_p0__c01",
+        "squad2_dev_Harvard_University_p0__c00",
+        "squad2_dev_Harvard_University_p0__c03"
+      ],
+      "retrieval_duration_s": 0.024,
+      "llm_inference_duration_s": 17.5816,
+      "total_duration_s": 17.9215,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 15,
+      "qas_id": "5705e26d75f01819005e76d7",
+      "target_doc_id": "squad2_dev_Southern_California_p0",
+      "is_impossible": false,
+      "question": "What are the ties that best described what the \"eight counties\" are based on?",
+      "answer": "demographics and economic ties",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Southern_California_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Southern_California_p0__c00",
+        "squad2_dev_Southern_California_p0__c01",
+        "squad2_dev_Packet_switching_p0__c02"
+      ],
+      "retrieval_duration_s": 0.0427,
+      "llm_inference_duration_s": 18.1597,
+      "total_duration_s": 18.4479,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.6667,
+      "relevant_chunks_in_index": 2.0,
+      "relevant_chunks_in_top_k": 2.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 16,
+      "qas_id": "57092322efce8f15003a7db2",
+      "target_doc_id": "squad2_dev_Sky_UK_p0",
+      "is_impossible": false,
+      "question": "What year did BSkyB acquire Sky Italia?",
+      "answer": "2014",
+      "abstained": false,
+      "em": 1.0,
+      "f1": 1.0,
+      "grounding": 1.0,
+      "retrieved_doc_ids": [
+        "squad2_dev_Sky_UK_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Sky_UK_p0__c00",
+        "squad2_dev_Sky_UK_p0__c01",
+        "squad2_dev_Packet_switching_p0__c01"
+      ],
+      "retrieval_duration_s": 0.0544,
+      "llm_inference_duration_s": 20.301,
+      "total_duration_s": 65.3054,
+      "doc_recall_at_k": 1.0,
+      "doc_precision_at_k": 0.5,
+      "chunk_recall_at_k": 1.0,
+      "chunk_precision_at_k": 0.3333,
+      "relevant_chunks_in_index": 1.0,
+      "relevant_chunks_in_top_k": 1.0
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 17,
+      "qas_id": "5ad21646d7d075001a4283c6",
+      "target_doc_id": "squad2_dev_Oxygen_p0",
+      "is_impossible": true,
+      "question": "What is the most abundant element in the universe followed by hydrogen and helium?",
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstained": true,
+      "em": null,
+      "f1": null,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Oxygen_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Oxygen_p0__c01",
+        "squad2_dev_Oxygen_p0__c00",
+        "squad2_dev_Oxygen_p0__c02"
+      ],
+      "retrieval_duration_s": 0.0394,
+      "llm_inference_duration_s": 20.611,
+      "total_duration_s": 21.0513
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 18,
+      "qas_id": "5ad49c34ba00c4001a268d9a",
+      "target_doc_id": "squad2_dev_Immune_system_p0",
+      "is_impossible": true,
+      "question": "What is the system of many biological structures and processes that protect an organism from cold?",
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstained": true,
+      "em": null,
+      "f1": null,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Immune_system_p0",
+        "squad2_dev_Oxygen_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Immune_system_p0__c00",
+        "squad2_dev_Immune_system_p0__c01",
+        "squad2_dev_Oxygen_p0__c02"
+      ],
+      "retrieval_duration_s": 0.0336,
+      "llm_inference_duration_s": 22.4195,
+      "total_duration_s": 22.8892
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 19,
+      "qas_id": "5a89117e19b91f001a626f30",
+      "target_doc_id": "squad2_dev_Prime_number_p0",
+      "is_impossible": true,
+      "question": "A number larger than -3 can be represented as a product of what?",
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstained": true,
+      "em": null,
+      "f1": null,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Prime_number_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Prime_number_p0__c02",
+        "squad2_dev_Prime_number_p0__c01",
+        "squad2_dev_Prime_number_p0__c00"
+      ],
+      "retrieval_duration_s": 0.0349,
+      "llm_inference_duration_s": 21.3716,
+      "total_duration_s": 21.829
+    },
+    {
+      "config": "config_B_hybrid_c60",
+      "q_index": 20,
+      "qas_id": "5ad25efad7d075001a428f57",
+      "target_doc_id": "squad2_dev_Force_p0",
+      "is_impossible": true,
+      "question": "Something that is considered a non fundamental error is the belief that a force is required to maintain what?",
+      "answer": "motion, even at a constant velocity.",
+      "abstained": false,
+      "em": null,
+      "f1": null,
+      "grounding": null,
+      "retrieved_doc_ids": [
+        "squad2_dev_Force_p0"
+      ],
+      "retrieved_chunk_ids": [
+        "squad2_dev_Force_p0__c01",
+        "squad2_dev_Force_p0__c00",
+        "squad2_dev_Force_p0__c03"
+      ],
+      "retrieval_duration_s": 0.041,
+      "llm_inference_duration_s": 18.5989,
+      "total_duration_s": 19.0261
+    }
+  ]
+}
