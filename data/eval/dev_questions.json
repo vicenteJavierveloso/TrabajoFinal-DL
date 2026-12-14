@@ -1,0 +1,233 @@
+[
+  {
+    "qas_id": "571c3a685efbb31900334db4",
+    "doc_id": "squad2_dev_Oxygen_p0",
+    "article_title": "Oxygen",
+    "question": "What type of compounds does oxygen most commonly form?",
+    "is_impossible": false,
+    "reference_answers": [
+      "oxides",
+      "oxide compounds",
+      "oxide"
+    ],
+    "evidence_fragment": "It is a member of the chalcogen group on the periodic table and is a highly reactive nonmetal and oxidizing agent that readily forms compounds (notably oxides) with most elements."
+  },
+  {
+    "qas_id": "571a484210f8ca1400304fc0",
+    "doc_id": "squad2_dev_Oxygen_p0",
+    "article_title": "Oxygen",
+    "question": "How many atoms combine to form dioxygen?",
+    "is_impossible": false,
+    "reference_answers": [
+      "two atoms",
+      "two"
+    ],
+    "evidence_fragment": "At standard temperature and pressure, two atoms of the element bind to form dioxygen, a colorless and odorless diatomic gas with the formula O2."
+  },
+  {
+    "qas_id": "5728eff82ca10214002daadf",
+    "doc_id": "squad2_dev_Immune_system_p0",
+    "article_title": "Immune_system",
+    "question": "What separates the neuroimmune system and peripheral immune system in humans?",
+    "is_impossible": false,
+    "reference_answers": [
+      "blood–brain barrier, blood–cerebrospinal fluid barrier",
+      "blood–brain barrier, blood–cerebrospinal fluid barrier, and similar fluid–brain barriers",
+      "fluid–brain barriers"
+    ],
+    "evidence_fragment": "In humans, the blood–brain barrier, blood–cerebrospinal fluid barrier, and similar fluid–brain barriers separate the peripheral immune system from the neuroimmune system which protects the brain."
+  },
+  {
+    "qas_id": "5728eff82ca10214002daade",
+    "doc_id": "squad2_dev_Immune_system_p0",
+    "article_title": "Immune_system",
+    "question": "Which part of the immune system protects the brain?",
+    "is_impossible": false,
+    "reference_answers": [
+      "neuroimmune system",
+      "neuroimmune"
+    ],
+    "evidence_fragment": "In humans, the blood–brain barrier, blood–cerebrospinal fluid barrier, and similar fluid–brain barriers separate the peripheral immune system from the neuroimmune system which protects the brain."
+  },
+  {
+    "qas_id": "57296d571d04691400779413",
+    "doc_id": "squad2_dev_Prime_number_p0",
+    "article_title": "Prime_number",
+    "question": "What is the only divisor besides 1 that a prime number can have?",
+    "is_impossible": false,
+    "reference_answers": [
+      "itself"
+    ],
+    "evidence_fragment": "A prime number (or a prime) is a natural number greater than 1 that has no positive divisors other than 1 and itself."
+  },
+  {
+    "qas_id": "57296d571d04691400779416",
+    "doc_id": "squad2_dev_Prime_number_p0",
+    "article_title": "Prime_number",
+    "question": "Any number larger than 1 can be represented as a product of what?",
+    "is_impossible": false,
+    "reference_answers": [
+      "a product of primes",
+      "product of primes that is unique up to ordering",
+      "primes",
+      "primes that is unique up to ordering"
+    ],
+    "evidence_fragment": "The fundamental theorem of arithmetic establishes the central role of primes in number theory: any integer greater than 1 can be expressed as a product of primes that is unique up to ordering."
+  },
+  {
+    "qas_id": "573735e8c3c5551400e51e71",
+    "doc_id": "squad2_dev_Force_p0",
+    "article_title": "Force",
+    "question": "What concept did philosophers in antiquity use to study simple machines?",
+    "is_impossible": false,
+    "reference_answers": [
+      "force",
+      "the concept of force"
+    ],
+    "evidence_fragment": "Philosophers in antiquity used the concept of force in the study of stationary and moving objects and simple machines, but thinkers such as Aristotle and Archimedes retained fundamental errors in understanding force."
+  },
+  {
+    "qas_id": "573735e8c3c5551400e51e75",
+    "doc_id": "squad2_dev_Force_p0",
+    "article_title": "Force",
+    "question": "Who develped the theory of relativity?",
+    "is_impossible": false,
+    "reference_answers": [
+      "Einstein"
+    ],
+    "evidence_fragment": "By the early 20th century, Einstein developed a theory of relativity that correctly predicted the action of forces on objects with increasing momenta near the speed of light, and also provided insight into the forces produced by gravitation and inertia."
+  },
+  {
+    "qas_id": "572632ceec44d21400f3dc30",
+    "doc_id": "squad2_dev_Packet_switching_p0",
+    "article_title": "Packet_switching",
+    "question": "What was the goal of the system ",
+    "is_impossible": false,
+    "reference_answers": [
+      "to provide a fault-tolerant, efficient routing method for telecommunication messages",
+      "provide a fault-tolerant, efficient routing method for telecommunication messages"
+    ],
+    "evidence_fragment": "Starting in the late 1950s, American computer scientist Paul Baran developed the concept Distributed Adaptive Message Block Switching with the goal to provide a fault-tolerant, efficient routing method for telecommunication messages as part of a research program at the RAND Corporation, funded by the US Department of Defense."
+  },
+  {
+    "qas_id": "5726d8bd708984140094d35d",
+    "doc_id": "squad2_dev_Pharmacy_p0",
+    "article_title": "Pharmacy",
+    "question": "What did the Greek root pharmakos imply?",
+    "is_impossible": false,
+    "reference_answers": [
+      "sorcery or even poison",
+      "sorcery"
+    ],
+    "evidence_fragment": "However, the original Greek roots from pharmakos imply sorcery or even poison."
+  },
+  {
+    "qas_id": "57273a465951b619008f8701",
+    "doc_id": "squad2_dev_Construction_p0",
+    "article_title": "Construction",
+    "question": "What percentile of gross domestic product is construction comprised of?",
+    "is_impossible": false,
+    "reference_answers": [
+      "six to nine percent"
+    ],
+    "evidence_fragment": "Construction as an industry comprises six to nine percent of the gross domestic product of developed countries."
+  },
+  {
+    "qas_id": "57112686b654c5140001fbd6",
+    "doc_id": "squad2_dev_Steam_engine_p0",
+    "article_title": "Steam_engine",
+    "question": "At what pressure is water heated in the Rankine cycle?",
+    "is_impossible": false,
+    "reference_answers": [
+      "high",
+      "high pressure"
+    ],
+    "evidence_fragment": "In the cycle, water is heated and transforms into steam within a boiler operating at a high pressure."
+  },
+  {
+    "qas_id": "57283c464b864d19001647ca",
+    "doc_id": "squad2_dev_University_of_Chicago_p0",
+    "article_title": "University_of_Chicago",
+    "question": "How many professional schools does the University of Chicago have?",
+    "is_impossible": false,
+    "reference_answers": [
+      "seven"
+    ],
+    "evidence_fragment": "The university, established in 1890, consists of The College, various graduate programs, interdisciplinary committees organized into four academic research divisions and seven professional schools."
+  },
+  {
+    "qas_id": "5727aa413acd2414000de921",
+    "doc_id": "squad2_dev_Harvard_University_p0",
+    "article_title": "Harvard_University",
+    "question": "What individual is the school named after?",
+    "is_impossible": false,
+    "reference_answers": [
+      "John Harvard"
+    ],
+    "evidence_fragment": "Established originally by the Massachusetts legislature and soon thereafter named for John Harvard (its first benefactor), Harvard is the United States' oldest institution of higher learning, and the Harvard Corporation (formally, the President and Fellows of Harvard College) is its first chartered corporation."
+  },
+  {
+    "qas_id": "5705e26d75f01819005e76d7",
+    "doc_id": "squad2_dev_Southern_California_p0",
+    "article_title": "Southern_California",
+    "question": "What are the ties that best described what the \"eight counties\" are based on?",
+    "is_impossible": false,
+    "reference_answers": [
+      "demographics and economic ties",
+      "economic",
+      "demographics and economic"
+    ],
+    "evidence_fragment": "The region is traditionally described as \"eight counties\", based on demographics and economic ties: Imperial, Los Angeles, Orange, Riverside, San Bernardino, San Diego, Santa Barbara, and Ventura."
+  },
+  {
+    "qas_id": "57092322efce8f15003a7db2",
+    "doc_id": "squad2_dev_Sky_UK_p0",
+    "article_title": "Sky_(United_Kingdom)",
+    "question": "What year did BSkyB acquire Sky Italia?",
+    "is_impossible": false,
+    "reference_answers": [
+      "2014"
+    ],
+    "evidence_fragment": "Following BSkyB's 2014 acquisition of Sky Italia and a majority 90.04% interest in Sky Deutschland in November 2014, its holding company British Sky Broadcasting Group plc changed its name to Sky plc."
+  },
+  {
+    "qas_id": "5ad21646d7d075001a4283c6",
+    "doc_id": "squad2_dev_Oxygen_p0",
+    "article_title": "Oxygen",
+    "question": "What is the most abundant element in the universe followed by hydrogen and helium?",
+    "is_impossible": true,
+    "reference_answers": [],
+    "evidence_fragment": null,
+    "absence_justification": "El texto indica que el oxígeno es el tercer elemento más abundante del universo después del hidrógeno y el helio, pero no afirma cuál es el elemento más abundante."
+  },
+  {
+    "qas_id": "5ad49c34ba00c4001a268d9a",
+    "doc_id": "squad2_dev_Immune_system_p0",
+    "article_title": "Immune_system",
+    "question": "What is the system of many biological structures and processes that protect an organism from cold?",
+    "is_impossible": true,
+    "reference_answers": [],
+    "evidence_fragment": null,
+    "absence_justification": "El texto describe el sistema inmune como un sistema que protege contra enfermedades y patógenos, sin mencionar ningún sistema que proteja contra el frío."
+  },
+  {
+    "qas_id": "5a89117e19b91f001a626f30",
+    "doc_id": "squad2_dev_Prime_number_p0",
+    "article_title": "Prime_number",
+    "question": "A number larger than -3 can be represented as a product of what?",
+    "is_impossible": true,
+    "reference_answers": [],
+    "evidence_fragment": null,
+    "absence_justification": "El teorema fundamental de la aritmética en el texto aplica a cualquier entero mayor que 1, no a números mayores que -3."
+  },
+  {
+    "qas_id": "5ad25efad7d075001a428f57",
+    "doc_id": "squad2_dev_Force_p0",
+    "article_title": "Force",
+    "question": "Something that is considered a non fundamental error is the belief that a force is required to maintain what?",
+    "is_impossible": true,
+    "reference_answers": [],
+    "evidence_fragment": null,
+    "absence_justification": "El texto califica esa creencia explícitamente como un 'error fundamental' (no como un error 'no fundamental')."
+  }
+]

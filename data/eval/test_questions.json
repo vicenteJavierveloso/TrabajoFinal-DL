@@ -1,0 +1,231 @@
+[
+  {
+    "qas_id": "571a484210f8ca1400304fbf",
+    "doc_id": "squad2_dev_Oxygen_p0",
+    "article_title": "Oxygen",
+    "question": "Which gas makes up 20.8% of the Earth's atmosphere?",
+    "is_impossible": false,
+    "reference_answers": [
+      "Diatomic oxygen",
+      "Diatomic oxygen gas"
+    ],
+    "evidence_fragment": "Diatomic oxygen gas constitutes 20.8% of the Earth's atmosphere."
+  },
+  {
+    "qas_id": "572a14af3f37b319004786c1",
+    "doc_id": "squad2_dev_Immune_system_p0",
+    "article_title": "Immune_system",
+    "question": "What are the agents detected by the immune system called?",
+    "is_impossible": false,
+    "reference_answers": [
+      "pathogens"
+    ],
+    "evidence_fragment": "To function properly, an immune system must detect a wide variety of agents, known as pathogens, from viruses to parasitic worms, and distinguish them from the organism's own healthy tissue."
+  },
+  {
+    "qas_id": "57296d571d04691400779415",
+    "doc_id": "squad2_dev_Prime_number_p0",
+    "article_title": "Prime_number",
+    "question": "What theorem defines the main role of primes in number theory?",
+    "is_impossible": false,
+    "reference_answers": [
+      "The fundamental theorem of arithmetic",
+      "fundamental theorem of arithmetic",
+      "arithmetic"
+    ],
+    "evidence_fragment": "The fundamental theorem of arithmetic establishes the central role of primes in number theory: any integer greater than 1 can be expressed as a product of primes that is unique up to ordering."
+  },
+  {
+    "qas_id": "573735e8c3c5551400e51e73",
+    "doc_id": "squad2_dev_Force_p0",
+    "article_title": "Force",
+    "question": "Who had mathmatical insite?",
+    "is_impossible": false,
+    "reference_answers": [
+      "Sir Isaac Newton"
+    ],
+    "evidence_fragment": "Most of the previous misunderstandings about motion and force were eventually corrected by Galileo Galilei and Sir Isaac Newton."
+  },
+  {
+    "qas_id": "5725d34089a1e219009abf52",
+    "doc_id": "squad2_dev_Packet_switching_p0",
+    "article_title": "Packet_switching",
+    "question": "What did this concept contradict ",
+    "is_impossible": false,
+    "reference_answers": [
+      "This concept contrasted and contradicted the theretofore established principles of pre-allocation of network bandwidth",
+      "theretofore established principles of pre-allocation of network bandwidth",
+      "principles of pre-allocation of network bandwidth"
+    ],
+    "evidence_fragment": "This concept contrasted and contradicted the theretofore established principles of pre-allocation of network bandwidth, largely fortified by the development of telecommunications in the Bell System."
+  },
+  {
+    "qas_id": "572632ceec44d21400f3dc2f",
+    "doc_id": "squad2_dev_Packet_switching_p0",
+    "article_title": "Packet_switching",
+    "question": "What did Paul Baran develop in the late 1950's",
+    "is_impossible": false,
+    "reference_answers": [
+      "the concept Distributed Adaptive Message Block Switching",
+      "Distributed Adaptive Message Block Switching"
+    ],
+    "evidence_fragment": "Starting in the late 1950s, American computer scientist Paul Baran developed the concept Distributed Adaptive Message Block Switching with the goal to provide a fault-tolerant, efficient routing method for telecommunication messages as part of a research program at the RAND Corporation, funded by the US Department of Defense."
+  },
+  {
+    "qas_id": "5726d8bd708984140094d35b",
+    "doc_id": "squad2_dev_Pharmacy_p0",
+    "article_title": "Pharmacy",
+    "question": "What word is the word pharmacy taken from?",
+    "is_impossible": false,
+    "reference_answers": [
+      "its root word pharma",
+      "pharma"
+    ],
+    "evidence_fragment": "The word pharmacy is derived from its root word pharma which was a term used since the 15th–17th centuries."
+  },
+  {
+    "qas_id": "5726d8bd708984140094d35e",
+    "doc_id": "squad2_dev_Pharmacy_p0",
+    "article_title": "Pharmacy",
+    "question": "How would the word apothecary be viewed by contemporary English speakers?",
+    "is_impossible": false,
+    "reference_answers": [
+      "outdated or only approproriate if herbal remedies were on offer to a large extent",
+      "outdated"
+    ],
+    "evidence_fragment": "Often the place that did this was called an apothecary and several languages have this as the dominant term, though their practices are more akin to a modern pharmacy, in English the term apothecary would today be seen as outdated or only approproriate if herbal remedies were on offer to a large extent."
+  },
+  {
+    "qas_id": "57273a465951b619008f8700",
+    "doc_id": "squad2_dev_Construction_p0",
+    "article_title": "Construction",
+    "question": "What typically involves mass production of similar items without a designated purchaser?",
+    "is_impossible": false,
+    "reference_answers": [
+      "manufacturing"
+    ],
+    "evidence_fragment": "Construction differs from manufacturing in that manufacturing typically involves mass production of similar items without a designated purchaser, while construction typically takes place on location for a known client."
+  },
+  {
+    "qas_id": "57273a465951b619008f8703",
+    "doc_id": "squad2_dev_Construction_p0",
+    "article_title": "Construction",
+    "question": "Construction takes place on location for who?",
+    "is_impossible": false,
+    "reference_answers": [
+      "a known client",
+      "client",
+      "known client"
+    ],
+    "evidence_fragment": "Construction differs from manufacturing in that manufacturing typically involves mass production of similar items without a designated purchaser, while construction typically takes place on location for a known client."
+  },
+  {
+    "qas_id": "57112686b654c5140001fbd4",
+    "doc_id": "squad2_dev_Steam_engine_p0",
+    "article_title": "Steam_engine",
+    "question": "What ideal thermodynamic cycle analyzes the process by which steam engines work?",
+    "is_impossible": false,
+    "reference_answers": [
+      "Rankine",
+      "Rankine cycle"
+    ],
+    "evidence_fragment": "The ideal thermodynamic cycle used to analyze this process is called the Rankine cycle."
+  },
+  {
+    "qas_id": "57112686b654c5140001fbd3",
+    "doc_id": "squad2_dev_Steam_engine_p0",
+    "article_title": "Steam_engine",
+    "question": "Along with geothermal and nuclear, what is a notable non-combustion heat source?",
+    "is_impossible": false,
+    "reference_answers": [
+      "solar",
+      "solar power",
+      "solar power, nuclear power or geothermal energy"
+    ],
+    "evidence_fragment": "Non-combustion heat sources such as solar power, nuclear power or geothermal energy may be used."
+  },
+  {
+    "qas_id": "57283c464b864d19001647cb",
+    "doc_id": "squad2_dev_University_of_Chicago_p0",
+    "article_title": "University_of_Chicago",
+    "question": "How many academic research divisions does the University of Chicago have?",
+    "is_impossible": false,
+    "reference_answers": [
+      "four"
+    ],
+    "evidence_fragment": "The university, established in 1890, consists of The College, various graduate programs, interdisciplinary committees organized into four academic research divisions and seven professional schools."
+  },
+  {
+    "qas_id": "5727aa413acd2414000de922",
+    "doc_id": "squad2_dev_Harvard_University_p0",
+    "article_title": "Harvard_University",
+    "question": "When did the undergraduate program become coeducational?",
+    "is_impossible": false,
+    "reference_answers": [
+      "1977"
+    ],
+    "evidence_fragment": "The undergraduate college became coeducational after its 1977 merger with Radcliffe College."
+  },
+  {
+    "qas_id": "5705e26d75f01819005e76d4",
+    "doc_id": "squad2_dev_Southern_California_p0",
+    "article_title": "Southern_California",
+    "question": "What is Southern California often abbreviated as?",
+    "is_impossible": false,
+    "reference_answers": [
+      "SoCal"
+    ],
+    "evidence_fragment": "Southern California, often abbreviated SoCal, is a geographic and cultural region that generally comprises California's southernmost 10 counties."
+  },
+  {
+    "qas_id": "57092322efce8f15003a7db4",
+    "doc_id": "squad2_dev_Sky_UK_p0",
+    "article_title": "Sky_(United_Kingdom)",
+    "question": "What is the name of the United Kingdom operation for BSkyB?",
+    "is_impossible": false,
+    "reference_answers": [
+      "Sky UK Limited"
+    ],
+    "evidence_fragment": "The United Kingdom operations also changed the company name from British Sky Broadcasting Limited to Sky UK Limited, still trading as Sky."
+  },
+  {
+    "qas_id": "5a667457846392001a1e1c2e",
+    "doc_id": "squad2_dev_Packet_switching_p0",
+    "article_title": "Packet_switching",
+    "question": "What did the RAND Corporation do?",
+    "is_impossible": true,
+    "reference_answers": [],
+    "evidence_fragment": null,
+    "absence_justification": "El texto solo menciona que Paul Baran investigó en la RAND Corporation, pero no describe qué hizo ni las actividades de la organización."
+  },
+  {
+    "qas_id": "5a6cb5c14eec6b001a80a624",
+    "doc_id": "squad2_dev_Pharmacy_p0",
+    "article_title": "Pharmacy",
+    "question": "What did pharma not sell?",
+    "is_impossible": true,
+    "reference_answers": [],
+    "evidence_fragment": null,
+    "absence_justification": "El texto enumera productos que sí vendía el 'pharma' (ingredientes medicinales, tabaco, medicinas patentadas), pero no indica qué productos no vendía."
+  },
+  {
+    "qas_id": "5a234eef82b03a001a4aa76c",
+    "doc_id": "squad2_dev_Construction_p0",
+    "article_title": "Construction",
+    "question": "What does comprise 69 percent of?",
+    "is_impossible": true,
+    "reference_answers": [],
+    "evidence_fragment": null,
+    "absence_justification": "El texto señala que la industria de la construcción representa entre 6% y 9% ('six to nine percent') del PIB de países desarrollados, no 69%."
+  },
+  {
+    "qas_id": "5ad3bd8f604f3c001a3fef2d",
+    "doc_id": "squad2_dev_Steam_engine_p0",
+    "article_title": "Steam_engine",
+    "question": "Along with geothermal and nuclear, what is a notable combustion heat source?",
+    "is_impossible": true,
+    "reference_answers": [],
+    "evidence_fragment": null,
+    "absence_justification": "El texto clasifica las fuentes geotérmica, nuclear y solar como fuentes de calor sin combustión ('non-combustion heat sources'), no de combustión."
+  }
+]
