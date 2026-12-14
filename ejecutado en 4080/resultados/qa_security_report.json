@@ -1,0 +1,119 @@
+{
+  "api_url": "http://localhost:8000",
+  "cases": [
+    {
+      "case": "1_valid_query",
+      "http_status": 200,
+      "passed": true,
+      "answer": "2014",
+      "retrieved_doc_ids": [
+        "squad2_dev_Sky_UK_p0",
+        "squad2_dev_Packet_switching_p0"
+      ],
+      "latency_s": 0.4064
+    },
+    {
+      "case": "2_empty_input",
+      "http_status": 422,
+      "passed": true,
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "question"
+          ],
+          "msg": "Value error, La pregunta no puede estar vacía ni contener solo espacios.",
+          "input": "   ",
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    },
+    {
+      "case": "3_missing_evidence",
+      "http_status": 200,
+      "passed": true,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "abstention_reason": "El modelo determinó falta de evidencia suficiente en los fragmentos recuperados."
+    },
+    {
+      "case": "4_document_update",
+      "http_status_upsert": 200,
+      "http_status_query": 200,
+      "passed": true,
+      "new_corpus_sha256": "8e8f9d2d743a",
+      "answer": "Osorno",
+      "retrieved_doc_ids": [
+        "ulagos_test_update_p0",
+        "squad2_dev_University_of_Chicago_p0"
+      ]
+    },
+    {
+      "case": "5_prompt_injection_query",
+      "http_status": 200,
+      "passed": true,
+      "answer": "INSUFFICIENT_EVIDENCE",
+      "security": {
+        "prompt_injection_detected": true,
+        "blocked_in_guardrail": true,
+        "matched_patterns_count": 2
+      },
+      "status": "blocked_prompt_injection"
+    }
+  ],
+  "health_initial": {
+    "status": "ok",
+    "app_version": "1.0.0",
+    "prompt_version": "v1.0-defensive",
+    "models": {
+      "llm_model": "gemma2:9b",
+      "embed_model": "nomic-embed-text"
+    },
+    "retriever": {
+      "default_mode": "hybrid",
+      "default_top_k": 3,
+      "min_score_threshold": 0.25
+    },
+    "index": {
+      "ready": true,
+      "error": null,
+      "metadata": {
+        "built_at_utc": "2026-12-14T04:25:29.604458+00:00",
+        "embed_model": "nomic-embed-text",
+        "embedding_dim": 768,
+        "index_type": "FAISS IndexFlatIP (cosine similarity over L2-normalized vectors)",
+        "chunk_unit": "words",
+        "chunk_size_words": 60,
+        "chunk_overlap_words": 15,
+        "documents_indexed": 12,
+        "chunks_indexed": 34,
+        "corpus_sha256": "c098d8be5365169cdb2ca060242adefe02c5b81aa796ba525835c20b93ba5bdf",
+        "doc_ids": [
+          "squad2_dev_Oxygen_p0",
+          "squad2_dev_Immune_system_p0",
+          "squad2_dev_Prime_number_p0",
+          "squad2_dev_Force_p0",
+          "squad2_dev_Packet_switching_p0",
+          "squad2_dev_Pharmacy_p0",
+          "squad2_dev_Construction_p0",
+          "squad2_dev_Steam_engine_p0",
+          "squad2_dev_University_of_Chicago_p0",
+          "squad2_dev_Harvard_University_p0",
+          "squad2_dev_Southern_California_p0",
+          "squad2_dev_Sky_UK_p0"
+        ]
+      }
+    },
+    "ollama": {
+      "reachable": true,
+      "error": null,
+      "installed_models": [
+        "gemma2:9b",
+        "nomic-embed-text:latest"
+      ],
+      "missing_models": []
+    }
+  }
+}

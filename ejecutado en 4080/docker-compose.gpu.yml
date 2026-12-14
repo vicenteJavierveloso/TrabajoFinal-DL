@@ -1,0 +1,21 @@
+# Override opcional: habilita la GPU NVIDIA para el servicio Ollama.
+# Uso (Windows con Docker Desktop + WSL2, o Linux con nvidia-container-toolkit):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+#
+# El docker-compose.yml original queda intacto, de modo que la replicación
+# documentada (solo CPU) sigue funcionando en equipos sin GPU NVIDIA.
+services:
+  ollama:
+    environment:
+      # Con GPU hay VRAM suficiente (12 GiB) para mantener residentes a la vez
+      # gemma2:9b (~5.5 GB) y nomic-embed-text (~0.3 GB). Con el valor 1 del
+      # docker-compose.yml base, Ollama expulsa y recarga gemma2 en cada consulta
+      # porque la recuperación usa primero el modelo de embeddings.
+      OLLAMA_MAX_LOADED_MODELS: "2"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

@@ -1,0 +1,3 @@
+system,em,f1,false_abstention_rate,correct_abstention_rate,avg_inference_s,avg_total_s,doc_recall_at_k,doc_precision_at_k,chunk_recall_at_k,chunk_precision_at_k,grounding
+baseline_no_docs,0.375,0.4345,0.25,0.5,0.1858,0.1912,,,,,
+rag_hybrid,0.875,0.9639,0.0,0.5,0.3098,0.4049,1.0,0.6562,0.9531,0.375,0.9952
