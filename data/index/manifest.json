@@ -1,0 +1,24 @@
+{
+  "updated_at_utc": "2026-12-14T02:34:57.126367+00:00",
+  "embedding_model": "nomic-embed-text",
+  "vector_dim": 768,
+  "num_documents": 12,
+  "num_chunks": 34,
+  "duplicates_removed": 0,
+  "chunk_size_words": 60,
+  "chunk_overlap_words": 15,
+  "document_hashes": {
+    "squad2_dev_Oxygen_p0": "a5ae1bcb79eca5e6d7eb1c223ccbc61cfcc1988fddcac13bd4b9cdda06ea544f",
+    "squad2_dev_Immune_system_p0": "1d8012f6b4161807b9a569b52018c2f64f2a26a1db82d82d20559732fa1adc49",
+    "squad2_dev_Prime_number_p0": "b1d48329392cfda37a8a0a338e6cac3fbf697eed8309358031f0fb2baff989f5",
+    "squad2_dev_Force_p0": "80e800db40294efc728c4dcbf06c36437000cef741a99c5f9ed99d6d0756badc",
+    "squad2_dev_Packet_switching_p0": "dfc62fde23936e1ea3cab0f6a04aa5f4eb4ce3a3a1c3c79813ebfd4a6fbee7b8",
+    "squad2_dev_Pharmacy_p0": "ae439c6bb406e0e21cc46430e9a8878fde998b295e01cc85bc4a1f4f346d6ab1",
+    "squad2_dev_Construction_p0": "ea82c9d7a805e960cc889a9692f69c9069b014904492e22cdfb4515383ed6d3f",
+    "squad2_dev_Steam_engine_p0": "43d98e0a6026101ae60c61b15713fa0e50a69eebbbe6afa3fabf9e4d3146d377",
+    "squad2_dev_University_of_Chicago_p0": "51afc408b3f8310c28caf84e1cc8788f37c0aa946de19d18f13f7fa3e42f6eea",
+    "squad2_dev_Harvard_University_p0": "84ed50acb1a12d2bfe77fc91bcf26a0b90534e1d1e03cd9cc53f99345379e87e",
+    "squad2_dev_Southern_California_p0": "443784f71b85ab6f58648fe4eb266a7020505d78a8661774accc6a72ddeac883",
+    "squad2_dev_Sky_UK_p0": "bc5f1c2743b9de3bbf84078611d839665374c71f9f5ce23ea41ca3d84c8793ba"
+  }
+}
