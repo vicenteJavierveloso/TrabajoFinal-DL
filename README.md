@@ -4,10 +4,10 @@
 **Asignatura:** Electivo Profesional — Deep Learning  
 **Docente:** Joel Torres Carrasco  
 **Integrantes:**
-- Integrante 1 *(completar)*
-- Integrante 2 *(completar)*
-- Integrante 3 *(completar)*
-- Integrante 4 *(completar)*
+- Antoine Briones
+- Ignacio Soto
+- Vicente Veloso
+- Felipe Vera
 
 ---
 
