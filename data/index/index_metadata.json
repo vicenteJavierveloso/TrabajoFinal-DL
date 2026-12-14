@@ -1,0 +1,26 @@
+{
+  "built_at_utc": "2026-12-14T03:45:50.293696+00:00",
+  "embed_model": "nomic-embed-text",
+  "embedding_dim": 768,
+  "index_type": "FAISS IndexFlatIP (cosine similarity over L2-normalized vectors)",
+  "chunk_unit": "words",
+  "chunk_size_words": 60,
+  "chunk_overlap_words": 15,
+  "documents_indexed": 12,
+  "chunks_indexed": 34,
+  "corpus_sha256": "c098d8be5365169cdb2ca060242adefe02c5b81aa796ba525835c20b93ba5bdf",
+  "doc_ids": [
+    "squad2_dev_Oxygen_p0",
+    "squad2_dev_Immune_system_p0",
+    "squad2_dev_Prime_number_p0",
+    "squad2_dev_Force_p0",
+    "squad2_dev_Packet_switching_p0",
+    "squad2_dev_Pharmacy_p0",
+    "squad2_dev_Construction_p0",
+    "squad2_dev_Steam_engine_p0",
+    "squad2_dev_University_of_Chicago_p0",
+    "squad2_dev_Harvard_University_p0",
+    "squad2_dev_Southern_California_p0",
+    "squad2_dev_Sky_UK_p0"
+  ]
+}
