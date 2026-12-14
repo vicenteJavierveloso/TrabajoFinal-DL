@@ -13,18 +13,18 @@
 
 ## 1. Descripción General
 
-Este proyecto aborda el problema de las alucinaciones y la falta de respaldo documental en modelos de lenguaje de gran tamaño (*Large Language Models*, LLMs) mediante el diseño, evaluación y despliegue de un sistema de **Generación Aumentada por Recuperación (RAG)** ejecutado localmente sobre **Ollama**, expuesto mediante **FastAPI** y empaquetado con **Docker**.
+Este proyecto aborda el problema de las alucinaciones y la falta de respaldo documental en modelos de lenguaje de gran tamaño (*Large Language Models*, LLMs) mediante el diseño, evaluación y despliegue de un sistema de **Generación Aumentada por Recuperación (RAG)** ejecutado localmente sobre **Ollama**, con recuperación híbrida (**FAISS + BM25**), API REST en **FastAPI**, interfaz web de inspección de fuentes y empaquetado reproducible en **Docker Compose**.
 
 El desarrollo comprende dos etapas:
 
-1. **Avance — Experimentación y Selección de LLMs:** construcción trazable del corpus de evaluación (**SQuAD 2.0**), diseño de un protocolo controlado y comparación experimental de **4 modelos** de familias y organizaciones distintas (`160` corridas en desarrollo). Documentado en `experimento_avance.ipynb`.
-2. **Entrega Final — Sistema RAG Funcional:** integración del modelo ganador (**`gemma2:9b`**) con un pipeline completo de lectura, limpieza, fragmentación, generación de *embeddings* (**`nomic-embed-text`**), indexación vectorial persistente, recuperación, verificación de fuentes, API REST, interfaz web, pruebas de seguridad (*prompt injection*) y despliegue en Docker.
+1. **Avance — Experimentación y Selección de LLMs:** construcción trazable del corpus de evaluación (**SQuAD 2.0**), protocolo controlado y comparación experimental de **4 modelos** de familias y organizaciones distintas (`160` corridas en desarrollo). Documentado en `experimento_avance.ipynb`.
+2. **Entrega Final — Sistema RAG Funcional:** integración del modelo ganador (**`gemma2:9b`**) con recuperación híbrida (**FAISS + BM25**) y *embeddings* dedicados (**`nomic-embed-text`**), guardrails defensivos contra *prompt injection*, traza LLMOps, evaluación en desarrollo (`Recall@k`, `Precision@k`), comparación en testeo reservado (sin documentos vs. RAG), suite automatizada `pytest` y despliegue con Docker. Documentado en `INFORME_FINAL_RAG.md` e `INSTRUCCIONES_REPLICACION.md`.
 
 ---
 
-## 2. Resumen de Resultados del Avance (Selección del LLM)
+## 2. Resumen de Resultados
 
-Se evaluaron 4 modelos en Ollama bajo condiciones controladas (`temperature=0.0`, `top_p=1.0`, `top_k=40`, `num_ctx=2048`, `seed=42`) sobre `20` preguntas de desarrollo (`16` respondibles y `4` sin respuesta) × `2` repeticiones = `160` ejecuciones:
+### 2.1 Avance: Selección del LLM (`dev_questions.json`, 160 corridas)
 
 | Modelo | Organización | Parámetros | EM (%) | F1 (%) | Grounding (%) | Abst. F1 (%) | Falsas Abst. | Latencia prom. (s) | Puntaje Ponderado (/5) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -33,7 +33,19 @@ Se evaluaron 4 modelos en Ollama bajo condiciones controladas (`temperature=0.0`
 | `qwen2.5:7b` | Alibaba Cloud | 7.6B | 31.2 | 61.6 | 92.1 | 57.1 | 2/32 | 5.64 | 3.76 |
 | `deepseek-r1:7b` | DeepSeek | 7.6B | 6.2 | 35.3 | 78.6 | 57.1 | 2/32 | 59.44 | 2.91 |
 
-**Modelo seleccionado para el sistema RAG:** **`gemma2:9b`**, por liderar en exactitud (`EM` y `F1`), fidelidad léxica al contexto (`100%`), consistencia entre repeticiones (`100%`) y ausencia de falsas abstenciones (`0/32`).
+### 2.2 Entrega Final: Configuraciones de Recuperación (`dev_questions.json`)
+
+| Configuración | Modo | Chunks (palabras/overlap) | Doc Recall@3 | Doc Precision@3 | EM (%) | F1 (%) | Grounding (%) | Falsas Abst. (%) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Config A | Densa (`FAISS`) | 100 / 20 | 100.0% | 46.9% | 75.0 | 79.0 | 100.0 | 12.5 |
+| **Config B (Seleccionada)** | **Híbrida (`FAISS + BM25`, α=0.65)** | **60 / 15** | **100.0%** | **65.6%** | **81.3** | **89.5** | **100.0** | **0.0** |
+
+### 2.3 Evaluación Final en Preguntas Reservadas (`test_questions.json`, 20 preguntas)
+
+| Sistema | EM (%) | F1 (%) | Falsas Abst. (%) | Abstención Correcta (%) | Grounding (%) | Doc Recall@3 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `gemma2:9b` sin documentos (Baseline) | 37.5 | 43.5 | 25.0 | 50.0 | — | — |
+| **`gemma2:9b` + RAG Híbrido (Config B)** | **87.5** (+50.0) | **96.4** (+52.9) | **0.0** | **50.0** | **99.5** | **100.0%** |
 
 ---
 
@@ -41,129 +53,129 @@ Se evaluaron 4 modelos en Ollama bajo condiciones controladas (`temperature=0.0`
 
 ```mermaid
 flowchart LR
-    RAW["dev-v2.0.json (SQuAD 2.0)"] --> PREP["Limpieza y Trazabilidad (prepare_corpus.py)"]
-    PREP --> CHUNK["Fragmentación + SHA-256 (chunking.py)"]
-    CHUNK --> EMB["Embeddings: nomic-embed-text (Ollama)"]
-    EMB --> IDX["Índice Persistente: vectors.npy + metadata.json"]
-
-    USER["Usuario / Interfaz Web"] --> API["FastAPI (/query, /health, /reindex)"]
-    API --> RET["Recuperador Coseno (retriever.py)"]
-    IDX --> RET
-    RET --> GEN["Generador: gemma2:9b (Ollama)"]
-    GEN --> API
-    API --> USER
+    U["Usuario / Interfaz Web (static/index.html)"] --> API["FastAPI Backend (src/api.py)\nValidación + Guardrails"]
+    API --> RET["Recuperador Híbrido (src/retriever.py)\nFAISS coseno + BM25"]
+    RET --> IDX[("Índice FAISS + Metadatos\ndata/index/")]
+    RET --> EMB["Ollama /api/embed\nnomic-embed-text"]
+    API --> GEN["Ollama /api/chat\ngemma2:9b"]
+    API --> LOG["Traza LLMOps\nUUID, hash corpus, latencia, tokens"]
 ```
 
 ### Diferenciación de modelos
-- **Modelo de *embeddings*:** `nomic-embed-text` (768 dimensiones, ~274 MB en Ollama). Encargado únicamente de proyectar fragmentos y consultas al espacio vectorial normalizado L2.
-- **Modelo de generación:** `gemma2:9b` (9.2B parámetros, cuantización `Q4_0` en Ollama). Encargado únicamente de sintetizar respuestas estrictamente respaldadas por los fragmentos recuperados o abstenerse (`INSUFFICIENT_EVIDENCE`).
+- **Modelo de *embeddings*:** `nomic-embed-text` (768 dimensiones, ~274 MB en Ollama).
+- **Modelo de generación:** `gemma2:9b` (9.2B parámetros, cuantización `Q4_0`, 5.4 GB en Ollama), manteniendo los parámetros fijados en el Avance (`temperature=0.0`, `top_p=1.0`, `top_k=40`, `num_ctx=2048`, `num_predict=256`, `seed=42`).
 
 ---
 
-## 4. Organización y Trazabilidad Documental
+## 4. Estructura del Repositorio
 
 ```text
 TrabajoFinal-DL/
-├── data/
-│   ├── corpus/               # corpus.json (metadatos + SHA-256) y docs/*.txt (12 documentos limpios)
-│   ├── eval/                 # dev_questions.json (20) y test_questions.json (20), disjuntos del corpus
-│   ├── chunks/               # chunks.json (fragmentos con chunk_id, ubicación y hash SHA-256)
-│   └── index/                # vectors.npy, metadata.json y manifest.json (índice persistente)
+├── Dockerfile                    # Imagen Python 3.11-slim + FastAPI + FAISS
+├── docker-compose.yml            # Orquestación de rag_ollama y rag_api
+├── .env.example                  # Variables de entorno documentadas
+├── requirements.txt              # Dependencias Python
+├── experimento_avance.ipynb      # Notebook reproducible del Avance (4 LLMs)
+├── INFORME_FINAL_RAG.md          # Informe técnico completo de la Entrega Final
+├── INSTRUCCIONES_REPLICACION.md  # Guía paso a paso de replicación
 ├── src/
-│   ├── rag/                  # config, prepare_corpus, chunking, embeddings, indexer, retriever, generator, pipeline
-│   └── api/                  # schemas.py, main.py y static/index.html
-├── scripts/                  # build_index, evaluate_retrieval, evaluate_test, run_qa_security_tests
-├── results/rag/              # Evidencias experimentales (JSON, CSV y gráficos)
-├── instrucciones/            # Pauta oficial del proyecto
-├── dev-v2.0.json             # Dataset fuente SQuAD 2.0 (CC BY-SA 4.0)
-├── experimento_avance.ipynb  # Notebook reproducible del Avance
-├── informe_rag_final.ipynb   # Notebook/informe reproducible de la Entrega Final
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-└── .env.example
+│   ├── config.py                 # Configuración centralizada por variables de entorno
+│   ├── data_prep.py              # Preparación reproducible del corpus SQuAD 2.0 (seed=42)
+│   ├── chunking.py               # Fragmentación por palabras con solapamiento y offsets
+│   ├── ollama_client.py          # Cliente HTTP para /api/tags, /api/embed y /api/chat
+│   ├── indexing.py               # Construcción/persistencia de índice FAISS + SHA-256
+│   ├── retriever.py              # Recuperación densa (FAISS) e híbrida (FAISS + BM25)
+│   ├── rag_pipeline.py           # Pipeline RAG defensivo, citas verificables y traza LLMOps
+│   └── api.py                    # Endpoints FastAPI (/health, /query, /reindex, /documents, /)
+├── static/
+│   └── index.html                # Interfaz web de consultas e inspección de fuentes
+├── scripts/
+│   ├── prepare_and_index.py      # CLI de preparación del corpus e indexación FAISS
+│   ├── metrics.py                # Recall@k, Precision@k, EM, F1, grounding y abstención
+│   ├── evaluate_dev.py           # Comparación Config A vs Config B en dev_questions.json
+│   ├── evaluate_test.py          # Evaluación final Baseline vs RAG en test_questions.json
+│   └── run_security_qa.py        # Pruebas end-to-end de calidad y seguridad contra la API
+├── tests/
+│   └── test_system.py            # Suite pytest (6 escenarios de calidad, fallas y seguridad)
+└── data/
+    ├── raw/                      # Fuente original (dev-v2.0.json) y documentos crudos extraídos
+    ├── processed/                # Corpus limpio (corpus.json, docs/*.txt, manifest.json)
+    ├── chunks/                   # Fragmentos trazables (chunks.json)
+    ├── index/                    # Índice FAISS (faiss.index, vectors.npy, index_metadata.json)
+    ├── eval/                     # Particiones disjuntas: dev_questions.json y test_questions.json
+    └── results/                  # Resultados JSON/CSV, reporte QA y gráficos PNG
 ```
-
-### Criterios de corpus, fragmentación y actualización
-- **Corpus:** 12 artículos de Wikipedia extraídos de SQuAD 2.0 (`dev-v2.0.json`, accedido el `2026-12-08`, licencia `CC BY-SA 4.0`, idioma inglés sin traducción). Las preguntas y respuestas de referencia se almacenan en `data/eval/` y nunca se indexan.
-- **Fragmentación:** ventana deslizante por palabras con solapamiento configurable (por defecto `60` palabras y solapamiento de `15` palabras, ~25%) para preservar continuidad semántica en los bordes sobre documentos de `75` a `164` palabras.
-- **Control de duplicados:** verificación por hash `SHA-256` tanto a nivel de documento como de fragmento normalizado.
-- **Actualización del índice:** `VectorIndexer.upsert_document()` y el endpoint `POST /reindex` permiten incorporar o modificar documentos actualizando `vectors.npy`, `metadata.json` y `manifest.json` sin duplicar entradas.
 
 ---
 
-## 5. Instalación y Ejecución Local
+## 5. Ejecución con Docker Compose (Recomendado)
 
-### 5.1 Requisitos previos
-- Python 3.11+
-- Docker y Docker Compose (para ejecutar Ollama y/o el stack completo)
+### 5.1 Construir y levantar los contenedores
+```bash
+docker compose up -d --build
+```
 
-### 5.2 Entorno Python
+| Servicio | Contenedor | Puerto | Volumen / Persistencia |
+| :--- | :--- | :---: | :--- |
+| `ollama` | `rag_ollama` | `11434:11434` | Volumen nombrado `ollama_models:/root/.ollama` |
+| `rag-api` | `rag_api` | `8000:8000` | Bind mount `./data:/app/data:z` (compatible con SELinux) |
+
+### 5.2 Descargar los modelos en Ollama (primera vez)
+```bash
+docker exec rag_ollama ollama pull nomic-embed-text
+docker exec rag_ollama ollama pull gemma2:9b
+```
+
+### 5.3 Preparar corpus e indexar (si se desea regenerar desde cero)
+```bash
+docker exec rag_api python scripts/prepare_and_index.py
+docker restart rag_api
+```
+
+### 5.4 Acceso al sistema
+- **Interfaz web de inspección de fuentes:** `http://localhost:8000/`
+- **Documentación interactiva (Swagger):** `http://localhost:8000/docs`
+- **Estado del sistema:** `GET http://localhost:8000/health`
+- **Consulta vía `curl`:**
+```bash
+curl -X POST http://localhost:8000/query \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What year did BSkyB acquire Sky Italia?", "mode": "hybrid", "top_k": 3}'
+```
+
+---
+
+## 6. Ejecución Local (Entorno Python)
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-```
 
-### 5.3 Levantar Ollama y descargar los modelos
-```bash
-docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
-docker exec -it ollama ollama pull nomic-embed-text
-docker exec -it ollama ollama pull gemma2:9b
-```
-*(Si dispones de GPU NVIDIA con `nvidia-container-toolkit`, añade `--gpus=all` al comando `docker run`.)*
-
-### 5.4 Preparar corpus e indexar
-```bash
-python3 -m src.rag.prepare_corpus
-python3 -m scripts.build_index
-```
-
-### 5.5 Ejecutar una consulta de prueba y levantar la API
-```bash
-# Consulta end-to-end por consola
-python3 -m src.rag.pipeline
+# Preparar corpus e índice FAISS (requiere Ollama activo en localhost:11434)
+python3 scripts/prepare_and_index.py
 
 # Levantar API FastAPI e interfaz web
-uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+uvicorn src.api:app --host 0.0.0.0 --port 8000
 ```
-- **Interfaz web de inspección de fuentes:** `http://localhost:8000/`
-- **Documentación interactiva (Swagger):** `http://localhost:8000/docs`
-- **Estado del sistema:** `http://localhost:8000/health`
 
 ---
 
-## 6. Ejecución con Docker Compose
+## 7. Pruebas Automatizadas y Evaluaciones Experimentales
 
 ```bash
-docker compose up --build -d
-```
+# 1. Suite automatizada pytest (6 escenarios: válidos, vacío, sin evidencia, update, fallas, prompt injection)
+python3 -m pytest tests/ -v
 
-Una vez iniciados los contenedores, descarga los modelos en el servicio `ollama` (se persisten en el volumen `ollama_data`):
-```bash
-docker compose exec ollama ollama pull nomic-embed-text
-docker compose exec ollama ollama pull gemma2:9b
-```
+# 2. Comparación de 2 configuraciones de recuperación en desarrollo (Recall@k y Precision@k)
+python3 scripts/evaluate_dev.py
 
-| Servicio | Puerto | Volúmenes | Variables principales |
-| :--- | :---: | :--- | :--- |
-| `ollama` | `11434` | `ollama_data:/root/.ollama` | `OLLAMA_HOST=0.0.0.0` |
-| `rag-api` | `8000` | `./data:/app/data`, `./results:/app/results` | `OLLAMA_BASE_URL=http://ollama:11434`, `GENERATION_MODEL=gemma2:9b`, `EMBEDDING_MODEL=nomic-embed-text` |
+# 3. Evaluación final en las 20 preguntas reservadas: gemma2:9b sin documentos vs. RAG
+python3 scripts/evaluate_test.py
 
----
-
-## 7. Evaluación Experimental y Pruebas de Calidad/Seguridad
-
-```bash
-# 1. Comparación de 2 configuraciones de recuperación en desarrollo (Recall@k y Precision@k)
-python3 -m scripts.evaluate_retrieval
-
-# 2. Evaluación final en las 20 preguntas reservadas: gemma2:9b sin documentos vs. RAG
-python3 -m scripts.evaluate_test
-
-# 3. Pruebas de calidad, validación, actualización documental, fallas y prompt injection
-python3 -m scripts.run_qa_security_tests
+# 4. Pruebas end-to-end de calidad y seguridad contra la API levantada
+python3 scripts/run_security_qa.py
 ```
 
 ---
@@ -176,6 +188,6 @@ python3 -m scripts.run_qa_security_tests
 
 ## 9. Limitaciones Conocidas
 
-1. **Posible exposición en preentrenamiento:** al provenir el corpus de SQuAD 2.0 (Wikipedia en inglés), el LLM puede conocer parte de las entidades previamente; esto se contrasta explícitamente comparando `gemma2:9b` sin documentos frente al sistema RAG sobre las 20 preguntas reservadas.
-2. **Latencia en hardware local:** en equipos con VRAM limitada (o ejecución en CPU), `gemma2:9b` (~5.4 GB) requiere descarga parcial o total en RAM del sistema, incrementando el tiempo de respuesta frente a modelos más pequeños.
-3. **Abstención en trampas sutiles:** preguntas adversariales basadas en orden numérico o negaciones muy finas siguen siendo desafiantes y dependen de la calidad del prompt y del umbral de similitud configurado.
+1. **Posible exposición en preentrenamiento:** al provenir el corpus de SQuAD 2.0 (Wikipedia en inglés, licencia `CC BY-SA 4.0`), `gemma2:9b` puede conocer parte de las entidades previamente; esto se contrasta explícitamente en la evaluación final (`EM` sube de `37.5%` sin documentos a `87.5%` con RAG).
+2. **Latencia en hardware local:** en equipos con VRAM limitada o inferencia en CPU, `gemma2:9b` (~5.4 GB) requiere descarga en RAM del sistema, incrementando el tiempo de respuesta frente a modelos más pequeños.
+3. **Abstención en trampas adversariales finas:** preguntas con contradicciones sutiles de orden numérico o negación parcial pueden requerir ajuste fino del umbral `MIN_SCORE_THRESHOLD` y del prompt defensivo.
