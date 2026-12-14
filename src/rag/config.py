@@ -1,7 +1,7 @@
 from pathlib import Path
-from pydantic_settings import BaseSettings, SettingConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-class Settings(baseSettings):
+class Settings(BaseSettings):
     """configuracion centralizada del sistema RAG"""
 
     model_config = SettingsConfigDict(
