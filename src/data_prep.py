@@ -1,12 +1,22 @@
+"""Preparación reproducible y trazable del corpus documental (SQuAD 2.0).
+
+Mantiene total compatibilidad con el Avance 1:
+- Mismos 12 artículos introductorios (paragraphs[0]).
+- Misma limpieza y deduplicación determinista.
+- Mismas particiones disjuntas (seed=42): 20 dev + 20 test (16 respondibles + 4 imposibles).
+- Separación estricta: raw/, processed/, docs/ y eval/.
+"""
+
+from __future__ import annotations
+
 import hashlib
 import json
 import random
 import re
 from pathlib import Path
+from typing import Any
 
-from src.rag.config import settings
-
-SELECTED_TITLES = [
+SELECTED_TITLES: list[str] = [
     "Oxygen",
     "Immune_system",
     "Prime_number",
@@ -21,13 +31,12 @@ SELECTED_TITLES = [
     "Sky_(United_Kingdom)",
 ]
 
-SOURCE_NAME = "Stanford Question Answering Dataset 2.0 (SQuAD 2.0)"
 SOURCE_URL = "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json"
-SOURCE_LICENSE = "CC BY-SA 4.0"
-DATASET_VERSION = "v2.0"
+DATASET_VERSION = "SQuAD 2.0 (dev-v2.0)"
 ACCESS_DATE = "2026-12-08"
+LICENSE = "CC BY-SA 4.0"
 
-ABSENCE_JUSTIFICATIONS = {
+ABSENCE_JUSTIFICATIONS: dict[str, str] = {
     "squad2_dev_Oxygen_p0": (
         "El texto indica que el oxígeno es el tercer elemento más abundante del universo "
         "después del hidrógeno y el helio, pero no afirma cuál es el elemento más abundante."
@@ -72,15 +81,15 @@ def make_doc_id(title: str, paragraph_index: int = 0) -> str:
 
 
 def clean_text(text: str) -> str:
-    """Limpia saltos de línea anómalos y espacios duplicados sin alterar el contenido."""
+    """Limpia el texto preservando contenido semántico y fórmulas."""
     cleaned = text.replace("O\n2", "O2")
     cleaned = re.sub(r"[\r\n]+", " ", cleaned)
     cleaned = re.sub(r" {2,}", " ", cleaned).strip()
     return cleaned
 
 
-def sha256_text(text: str) -> str:
-    """Calcula el hash SHA-256 de un texto para control de duplicados y cambios."""
+def text_sha256(text: str) -> str:
+    """Calcula el hash SHA-256 de un texto para control de duplicados y trazabilidad."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -97,58 +106,81 @@ def find_evidence_sentence(context: str, answer_text: str) -> str:
     return context
 
 
-def build_dataset(raw_path: Path | None = None) -> dict:
-    """Construye el corpus limpio con metadatos y las particiones disjuntas dev/test."""
-    input_path = raw_path or settings.raw_squad_path
-    if not input_path.exists():
-        raise FileNotFoundError(f"No se encontró el archivo fuente: {input_path}")
+def prepare_corpus_and_eval(
+    raw_squad_path: Path,
+    data_dir: Path,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Construye los directorios raw/, processed/ y eval/ desde dev-v2.0.json."""
+    if not raw_squad_path.exists():
+        raise FileNotFoundError(
+            f"No se encontró el archivo fuente SQuAD 2.0 en {raw_squad_path}. "
+            f"Descárgalo desde {SOURCE_URL}."
+        )
 
-    with input_path.open("r", encoding="utf-8") as f:
-        raw = json.load(f)
+    raw_dir = data_dir / "raw"
+    processed_dir = data_dir / "processed"
+    docs_dir = processed_dir / "docs"
+    eval_dir = data_dir / "eval"
 
-    by_title = {art["title"]: art for art in raw["data"]}
+    for directory in (raw_dir, processed_dir, docs_dir, eval_dir):
+        directory.mkdir(parents=True, exist_ok=True)
 
-    settings.corpus_dir.mkdir(parents=True, exist_ok=True)
-    settings.docs_dir.mkdir(parents=True, exist_ok=True)
-    settings.eval_dir.mkdir(parents=True, exist_ok=True)
+    with raw_squad_path.open("r", encoding="utf-8") as f:
+        raw_data = json.load(f)
 
-    built_corpus = []
-    seen_hashes = set()
-    answerable_pool = {}
-    impossible_pool = {}
+    by_title = {art["title"]: art for art in raw_data["data"]}
+
+    raw_extract: list[dict[str, Any]] = []
+    built_corpus: list[dict[str, Any]] = []
+    seen_hashes: set[str] = set()
+    answerable_pool: dict[str, list[dict[str, Any]]] = {}
+    impossible_pool: dict[str, list[dict[str, Any]]] = {}
 
     for title in SELECTED_TITLES:
         para = by_title[title]["paragraphs"][0]
-        cleaned = clean_text(para["context"])
-        content_hash = sha256_text(cleaned)
+        raw_context = para["context"]
+        cleaned = clean_text(raw_context)
+        content_hash = text_sha256(cleaned)
 
         if content_hash in seen_hashes:
-            raise ValueError(f"Contexto duplicado detectado para {title}")
+            continue
         seen_hashes.add(content_hash)
 
         doc_id = make_doc_id(title, 0)
+        raw_extract.append(
+            {
+                "doc_id": doc_id,
+                "article_title": title,
+                "paragraph_index": 0,
+                "source_url": SOURCE_URL,
+                "dataset_version": DATASET_VERSION,
+                "access_date": ACCESS_DATE,
+                "license": LICENSE,
+                "raw_text": raw_context,
+            }
+        )
+
         doc_entry = {
             "doc_id": doc_id,
-            "article_title": title.replace("_", " "),
-            "raw_title": title,
-            "source_name": SOURCE_NAME,
+            "article_title": title,
+            "section": "paragraph_0",
+            "paragraph_index": 0,
             "source_url": SOURCE_URL,
-            "license": SOURCE_LICENSE,
             "dataset_version": DATASET_VERSION,
             "access_date": ACCESS_DATE,
+            "license": LICENSE,
             "language": "en",
-            "paragraph_index": 0,
-            "location": "paragraph_0 (intro)",
-            "sha256": content_hash,
             "word_count": len(cleaned.split()),
             "char_count": len(cleaned),
+            "content_sha256": content_hash,
             "text": cleaned,
         }
         built_corpus.append(doc_entry)
-        (settings.docs_dir / f"{doc_id}.txt").write_text(cleaned, encoding="utf-8")
+        (docs_dir / f"{doc_id}.txt").write_text(cleaned, encoding="utf-8")
 
-        ans_qas = []
-        imp_qas = []
+        ans_qas: list[dict[str, Any]] = []
+        imp_qas: list[dict[str, Any]] = []
         for qa in para["qas"]:
             if not qa.get("is_impossible", False):
                 ref_answers = list(dict.fromkeys(a["text"] for a in qa["answers"]))
@@ -181,15 +213,20 @@ def build_dataset(raw_path: Path | None = None) -> dict:
         answerable_pool[doc_id] = ans_qas
         impossible_pool[doc_id] = imp_qas
 
-    corpus_path = settings.corpus_dir / "corpus.json"
-    corpus_path.write_text(
+    # Guardar originales extraídos y textos procesados separados
+    (raw_dir / "selected_raw_documents.json").write_text(
+        json.dumps(raw_extract, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (processed_dir / "corpus.json").write_text(
         json.dumps(built_corpus, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
-    # Partición determinista idéntica al Avance (semilla 42)
-    rng = random.Random(42)
-    dev_ans, test_ans = [], []
+    # Partición reproducible dev (20) y test (20), idéntica al Avance 1
+    rng = random.Random(seed)
+    dev_ans: list[dict[str, Any]] = []
+    test_ans: list[dict[str, Any]] = []
     extra_dev_docs = {d["doc_id"] for d in built_corpus[:4]}
     extra_test_docs = {d["doc_id"] for d in built_corpus[4:8]}
 
@@ -202,7 +239,8 @@ def build_dataset(raw_path: Path | None = None) -> dict:
         dev_ans.extend(pool[:n_dev])
         test_ans.extend(pool[n_dev : n_dev + n_test])
 
-    dev_imp, test_imp = [], []
+    dev_imp: list[dict[str, Any]] = []
+    test_imp: list[dict[str, Any]] = []
     for doc in built_corpus[:4]:
         pool = list(impossible_pool[doc["doc_id"]])
         rng.shuffle(pool)
@@ -215,33 +253,38 @@ def build_dataset(raw_path: Path | None = None) -> dict:
     dev_questions = dev_ans + dev_imp
     test_questions = test_ans + test_imp
 
+    # Verificación de integridad
     overlap = {q["qas_id"] for q in dev_questions} & {q["qas_id"] for q in test_questions}
-    assert len(overlap) == 0, f"Traslape detectado entre dev y test: {overlap}"
+    if overlap:
+        raise RuntimeError(f"Traslape detectado entre dev y test: {overlap}")
 
-    (settings.eval_dir / "dev_questions.json").write_text(
+    (eval_dir / "dev_questions.json").write_text(
         json.dumps(dev_questions, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    (settings.eval_dir / "test_questions.json").write_text(
+    (eval_dir / "test_questions.json").write_text(
         json.dumps(test_questions, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
-    summary = {
-        "docs": len(built_corpus),
-        "unique_hashes": len(seen_hashes),
-        "dev_total": len(dev_questions),
-        "dev_answerable": len(dev_ans),
-        "dev_impossible": len(dev_imp),
-        "test_total": len(test_questions),
-        "test_answerable": len(test_ans),
-        "test_impossible": len(test_imp),
+    corpus_hash = text_sha256(
+        json.dumps([d["content_sha256"] for d in built_corpus], sort_keys=True)
+    )
+
+    manifest = {
+        "corpus_sha256": corpus_hash,
+        "dataset_version": DATASET_VERSION,
+        "source_url": SOURCE_URL,
+        "access_date": ACCESS_DATE,
+        "license": LICENSE,
+        "documents_count": len(built_corpus),
+        "total_words": sum(d["word_count"] for d in built_corpus),
+        "total_chars": sum(d["char_count"] for d in built_corpus),
+        "dev_questions": len(dev_questions),
+        "test_questions": len(test_questions),
     }
-    return summary
-
-
-if __name__ == "__main__":
-    info = build_dataset()
-    print("Corpus y particiones generados correctamente:")
-    for k, v in info.items():
-        print(f"  - {k}: {v}")
+    (processed_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return manifest

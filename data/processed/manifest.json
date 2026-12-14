@@ -1,0 +1,12 @@
+{
+  "corpus_sha256": "9784e3c6d56ff3459d81569f7f03b924324428bb63b637ad55113942ed3df4c6",
+  "dataset_version": "SQuAD 2.0 (dev-v2.0)",
+  "source_url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json",
+  "access_date": "2026-12-08",
+  "license": "CC BY-SA 4.0",
+  "documents_count": 12,
+  "total_words": 1435,
+  "total_chars": 9387,
+  "dev_questions": 20,
+  "test_questions": 20
+}
