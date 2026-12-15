@@ -12,3 +12,17 @@ rag_system/
 desktop.ini
 Thumbs.db
 $RECYCLE.BIN/
+
+# Auxiliares de LaTeX
+Presentacion/*.aux
+Presentacion/*.log
+Presentacion/*.nav
+Presentacion/*.out
+Presentacion/*.snm
+Presentacion/*.toc
+Presentacion/*.fls
+Presentacion/*.fdb_latexmk
+Presentacion/*.idx
+Presentacion/*.ilg
+Presentacion/*.ind
+Presentacion/compile_log.txt
